@@ -1,0 +1,571 @@
+/* =========================================================
+   HERO SECTION
+========================================================= */
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+
+  background: #242621;
+  color: #c5a880;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   BACKGROUND IMAGE
+========================================================= */
+
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transform: scale(1);
+  transform-origin: center center;
+  will-change: transform;
+
+  z-index: 0;
+}
+
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0.25) 45%,
+    rgba(0, 0, 0, 0.32) 100%
+  );
+
+  z-index: 1;
+}
+
+/* =========================================================
+   HERO CONTENT
+========================================================= */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  width: min(850px, 90%);
+  margin: 0 auto;
+
+  text-align: center;
+  transform: translateY(-5%);
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  margin-bottom: 22px;
+
+  color: #d7d4cf;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+
+  opacity: 0.85;
+}
+
+.hero-heading {
+  margin: 0;
+
+  color: #d7d4cf;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(48px, 5vw, 68px);
+  font-weight: 600;
+}
+
+.hero-description {
+  width: min(620px, 100%);
+  margin: 28px auto 0;
+
+  color: rgba(215, 212, 207, 0.78);
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+/* =========================================================
+   BOOKING WRAPPER (desktop: pinned to bottom)
+========================================================= */
+
+.hero-booking-wrapper {
+  position: absolute;
+
+  left: 20px;
+  right: 20px;
+  bottom: 22px;
+
+  z-index: 5;
+
+  display: flex;
+  justify-content: center;
+}
+
+.hero-booking-form {
+  width: 100%;
+  max-width: 1280px;
+  padding: 18px 22px;
+
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+
+  box-sizing: border-box;
+
+  background: rgba(36, 38, 33, 0.88);
+  border: 1px solid rgba(215, 212, 207, 0.22);
+  border-radius: 15px;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================================
+   FORM FIELD
+========================================================= */
+
+.hero-form-field {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  flex: 1;
+}
+
+.hero-form-field label {
+  padding-left: 1px;
+
+  color: #d7d4cf;
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  opacity: 0.72;
+}
+
+.hero-form-field input,
+.hero-form-field select {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(215, 212, 207, 0.17);
+  border-radius: 6px;
+  outline: none;
+
+  background: rgba(215, 212, 207, 0.08);
+  color: #d7d4cf;
+
+  font-family: inherit;
+  font-size: 12px;
+
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.hero-form-field input::placeholder {
+  color: rgba(215, 212, 207, 0.48);
+}
+
+.hero-form-field select {
+  cursor: pointer;
+  appearance: auto;
+}
+
+.hero-form-field select option {
+  background: #242621;
+  color: #d7d4cf;
+}
+
+.hero-form-field input[type="date"] {
+  color-scheme: dark;
+}
+
+.hero-form-field input:focus,
+.hero-form-field select:focus {
+  border-color: rgba(215, 212, 207, 0.55);
+  background: rgba(215, 212, 207, 0.12);
+}
+
+/* Field widths (desktop) */
+
+.hero-name-field,
+.hero-email-field,
+.hero-room-field {
+  flex: 1.05;
+}
+
+.hero-date-field {
+  flex: 1;
+}
+
+.hero-small-field {
+  flex: 0 0 68px;
+}
+
+/* =========================================================
+   BOOKING BUTTON
+========================================================= */
+
+.hero-booking-button {
+  flex: 0 0 168px;
+  height: 38px;
+  padding: 0 18px;
+
+  border: 0;
+  border-radius: 6px;
+
+  background: #d7d4cf;
+  color: #242621;
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.hero-booking-button:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.hero-booking-button:active {
+  transform: translateY(0);
+}
+
+/* =========================================================
+   SMALL LAPTOP
+========================================================= */
+
+@media (max-width: 1100px) {
+  .hero-booking-form {
+    gap: 9px;
+    padding: 15px;
+  }
+
+  .hero-small-field {
+    flex: 0 0 58px;
+  }
+
+  .hero-booking-button {
+    flex: 0 0 145px;
+    padding: 0 12px;
+    font-size: 9px;
+  }
+
+  .hero-form-field input,
+  .hero-form-field select {
+    padding: 0 9px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================================
+   TABLET (<= 900px): text first, booking form BELOW it
+========================================================= */
+
+@media (max-width: 900px) {
+  .hero-section {
+    height: auto;
+    min-height: 100svh;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 110px 24px 40px;
+  }
+
+  .hero-content {
+    width: 100%;
+    transform: none;
+  }
+
+  .hero-booking-wrapper {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+
+    width: 100%;
+    margin-top: 48px;
+  }
+
+  .hero-booking-form {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: end;
+    gap: 14px 12px;
+    padding: 18px;
+  }
+
+  .hero-form-field,
+  .hero-name-field,
+  .hero-email-field,
+  .hero-room-field,
+  .hero-date-field,
+  .hero-small-field {
+    flex: initial;
+    width: 100%;
+  }
+
+  .hero-name-field     { grid-column: span 3; }
+  .hero-email-field    { grid-column: span 3; }
+  .hero-room-field     { grid-column: span 2; }
+  .hero-checkin-field  { grid-column: span 2; }
+  .hero-checkout-field { grid-column: span 2; }
+  .hero-adults-field   { grid-column: span 3; }
+  .hero-children-field { grid-column: span 3; }
+
+  .hero-booking-button {
+    grid-column: 1 / -1;
+    flex: initial;
+    width: 100%;
+    height: 44px;
+    font-size: 10px;
+  }
+}
+
+/* =========================================================
+   MOBILE (<= 600px)
+   Text on top, form right below it, whole group centered
+========================================================= */
+
+@media (max-width: 600px) {
+  .hero-section {
+    height: auto;
+    min-height: 100svh;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+
+    padding: 104px 18px 28px;
+  }
+
+  /* Dark gradient so text is readable over the building sign */
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 14, 12, 0.78) 0%,
+      rgba(10, 14, 12, 0.6) 35%,
+      rgba(10, 14, 12, 0.6) 65%,
+      rgba(10, 14, 12, 0.9) 100%
+    );
+  }
+
+  /* ---------- Text (above the form) ---------- */
+
+  .hero-content {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    transform: none;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 10px;
+    letter-spacing: 0.26em;
+    color: #c5a880;
+    opacity: 1;
+  }
+
+  .hero-heading {
+    font-size: clamp(34px, 10.5vw, 44px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+  }
+
+  .hero-description {
+    max-width: 330px;
+    margin: 16px auto 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: rgba(215, 212, 207, 0.9);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+  }
+
+  /* ---------- Form (directly below the text) ---------- */
+
+  .hero-booking-wrapper {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+
+    width: 100%;
+    margin-top: 30px;
+  }
+
+  .hero-booking-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+
+    padding: 20px 18px 18px;
+    border-radius: 20px;
+
+    background: rgba(18, 24, 21, 0.72);
+    border: 1px solid rgba(197, 168, 128, 0.28);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Only Name, Email, Room Type + button on phones */
+  .hero-extra-field {
+    display: none;
+  }
+
+  .hero-form-field,
+  .hero-name-field,
+  .hero-email-field,
+  .hero-room-field {
+    flex: initial;
+    width: 100%;
+    gap: 7px;
+  }
+
+  .hero-form-field label {
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    color: #c5a880;
+    opacity: 0.9;
+  }
+
+  .hero-form-field input,
+  .hero-form-field select {
+    height: 46px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    background: rgba(245, 239, 230, 0.07);
+    border: 1px solid rgba(245, 239, 230, 0.16);
+  }
+
+  .hero-form-field input:focus,
+  .hero-form-field select:focus {
+    border-color: #c5a880;
+    background: rgba(245, 239, 230, 0.1);
+  }
+
+  .hero-booking-button {
+    flex: initial;
+    width: 100%;
+    height: 48px;
+    margin-top: 4px;
+
+    border-radius: 10px;
+    background: #c5a880;
+    color: #1a2a22;
+
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+  }
+
+  .hero-booking-button:hover {
+    background: #d4ba96;
+    transform: none;
+  }
+
+  .hero-booking-button:active {
+    transform: scale(0.98);
+  }
+}
+
+/* =========================================================
+   VERY SMALL MOBILE (<= 380px)
+========================================================= */
+
+@media (max-width: 380px) {
+  .hero-section {
+    padding: 96px 14px 18px;
+  }
+
+  .hero-heading {
+    font-size: 32px;
+  }
+
+  .hero-description {
+    font-size: 12.5px;
+  }
+
+  .hero-booking-wrapper {
+    margin-top: 22px;
+  }
+
+  .hero-booking-form {
+    padding: 16px 14px 14px;
+    gap: 12px;
+  }
+
+  .hero-form-field input,
+  .hero-form-field select {
+    height: 44px;
+    font-size: 13px;
+  }
+
+  .hero-booking-button {
+    height: 46px;
+    font-size: 10.5px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-image {
+    transform: none;
+    will-change: auto;
+  }
+}

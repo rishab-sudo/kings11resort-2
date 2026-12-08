@@ -1,0 +1,566 @@
+
+/* =========================================
+   CORPORATE EVENTS
+========================================= */
+
+.ce-wrapper {
+  width: 100%;
+  position: relative;
+}
+
+.ce-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 650px;
+  overflow: hidden;
+  background: #242621;
+  color: #f5f1e7;
+}
+
+.ce-section *,
+.ce-section *::before,
+.ce-section *::after {
+  box-sizing: border-box;
+}
+
+.ce-pin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+
+/* =========================================
+   BACKGROUND PARTICLES
+========================================= */
+
+.ce-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ce-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(27, 46, 39, 0) 40%,
+    rgba(10, 20, 16, 0.65) 100%
+  );
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.ce-head {
+  position: absolute;
+  top: 7%;
+  left: 5%;
+  width: 90%;
+  z-index: 3;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 5%;
+}
+
+.ce-heading-content {
+  max-width: 70%;
+}
+
+.ce-eyebrow {
+  display: block;
+  margin-bottom: 1rem;
+
+  color: #c5a052;
+  font-family: "Jost", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+}
+
+.ce-section .ce-title {
+  margin: 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 4.2vw, 4.2rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #f5f1e7;
+}
+
+.ce-title em {
+  font-style: italic;
+  color: #c5a052;
+}
+
+.ce-sub {
+  width: 28%;
+  margin: 0;
+
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: rgba(245, 241, 231, 0.7);
+}
+
+
+/* =========================================
+   HORIZONTAL VIEWPORT
+========================================= */
+
+.ce-viewport {
+  position: absolute;
+  top: 27%;
+  left: 0;
+  width: 100%;
+  height: 62%;
+  z-index: 2;
+}
+
+.ce-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  display: flex;
+  align-items: stretch;
+  gap: 1.5vw;
+
+  width: max-content;
+  height: 100%;
+
+  padding-left: 5vw;
+  padding-right: 5vw;
+
+  will-change: transform;
+}
+
+
+/* =========================================
+   INTRO PANEL
+========================================= */
+
+.ce-intro {
+  position: relative;
+  flex: 0 0 18vw;
+  height: 100%;
+
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(197, 160, 82, 0.4);
+}
+
+.ce-intro img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.ce-intro-shade {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    rgba(10, 20, 16, 0.55) 0%,
+    rgba(10, 20, 16, 0.82) 100%
+  );
+}
+
+.ce-intro-frame {
+  position: absolute;
+  inset: 14px;
+
+  border: 1px solid rgba(245, 241, 231, 0.55);
+  border-radius: 12px;
+
+  pointer-events: none;
+}
+
+.ce-intro-body {
+  position: absolute;
+  inset: 0;
+
+  padding: 2.5rem 2.25rem;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.ce-intro-body h3 {
+  margin: 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.4rem, 2vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.2;
+
+  color: #f5f1e7;
+}
+
+.ce-intro-body p {
+  margin: 0;
+
+  font-size: 0.9rem;
+  line-height: 1.75;
+
+  color: rgba(245, 241, 231, 0.85);
+}
+
+.ce-intro-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.85rem 1.75rem;
+
+  border-radius: 999px;
+  background: #f5f1e7;
+  color: #1b2e27;
+
+  font-family: "Jost", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+
+  text-decoration: none;
+  text-transform: uppercase;
+
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.ce-intro-link:hover {
+  background: #c5a052;
+  color: #1b2e27;
+}
+
+
+/* =========================================
+   EVENT CARDS
+========================================= */
+
+.ce-card {
+  position: relative;
+  flex: 0 0 14vw;
+  height: 100%;
+
+  overflow: hidden;
+  border-radius: 16px;
+
+  border: 1px solid rgba(197, 160, 82, 0.3);
+  background: #14211c;
+
+  transition: border-color 0.4s ease;
+}
+
+.ce-card:hover {
+  border-color: #c5a052;
+}
+
+.ce-card-img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  will-change: transform;
+}
+
+.ce-card-shade {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(10, 20, 16, 0.92) 0%,
+    rgba(10, 20, 16, 0.35) 45%,
+    rgba(10, 20, 16, 0) 100%
+  );
+}
+
+.ce-card-num {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.5rem;
+
+  font-family: "Jost", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+
+  color: #c5a052;
+}
+
+.ce-card-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  padding: 1.75rem 1.5rem;
+}
+
+.ce-card-body h4 {
+  margin: 0 0 0.6rem;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.2;
+
+  color: #f5f1e7;
+}
+
+.ce-card-body p {
+  margin: 0;
+
+  font-size: 0.85rem;
+  line-height: 1.65;
+
+  color: rgba(245, 241, 231, 0.75);
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991px) {
+
+  .ce-head {
+    top: 10%;
+  }
+
+  .ce-heading-content {
+    max-width: 60%;
+  }
+
+  .ce-section .ce-title {
+    font-size: clamp(2.2rem, 5.5vw, 3.5rem) !important;
+  }
+
+  .ce-sub {
+    width: 35%;
+    font-size: 0.85rem;
+  }
+
+  .ce-viewport {
+    top: 32%;
+    height: 58%;
+  }
+
+  .ce-track {
+    gap: 2vw;
+  }
+
+  .ce-intro {
+    flex-basis: 25vw;
+  }
+
+  .ce-card {
+    flex-basis: 20vw;
+  }
+
+  .ce-intro-body {
+    padding: 2rem 1.5rem;
+  }
+
+  .ce-card-body {
+    padding: 1.4rem 1.2rem;
+  }
+
+  .ce-card-body h4 {
+    font-size: 1.2rem;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+
+  .ce-section {
+    height: 100vh;
+    min-height: 700px;
+  }
+
+  .ce-head {
+    top: 90px;
+    left: 7%;
+    width: 86%;
+
+    display: block;
+  }
+
+  .ce-heading-content {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .ce-eyebrow {
+    margin-bottom: 0.85rem;
+
+    font-size: 0.65rem;
+    letter-spacing: 0.24em;
+  }
+
+  .ce-section .ce-title {
+    max-width: 100%;
+    margin: 0;
+
+    font-size: clamp(2.1rem, 9vw, 2.7rem) !important;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  .ce-sub {
+    display: none;
+  }
+
+  /* Panel begins after the complete heading */
+
+  .ce-viewport {
+    top: 300px;
+    bottom: 5%;
+    height: auto;
+
+    width: 100%;
+  }
+
+  .ce-track {
+    gap: 16px;
+
+    height: 100%;
+    width: max-content;
+
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  /* Intro panel */
+
+  .ce-intro {
+    flex: 0 0 82vw;
+    border-radius: 14px;
+  }
+
+  .ce-intro-frame {
+    inset: 10px;
+    border-radius: 10px;
+  }
+
+  .ce-intro-body {
+    padding: 1.6rem 1.35rem;
+  }
+
+  .ce-intro-body h3 {
+    font-size: 1.4rem;
+    line-height: 1.25;
+  }
+
+  .ce-intro-body p {
+    font-size: 0.8rem;
+    line-height: 1.65;
+  }
+
+  .ce-intro-link {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.68rem;
+  }
+
+  /* Event cards */
+
+  .ce-card {
+    flex: 0 0 72vw;
+    border-radius: 14px;
+  }
+
+  .ce-card-num {
+    top: 1rem;
+    left: 1.1rem;
+  }
+
+  .ce-card-body {
+    padding: 1.35rem 1.1rem;
+  }
+
+  .ce-card-body h4 {
+    font-size: 1.2rem;
+  }
+
+  .ce-card-body p {
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .ce-section {
+    min-height: 680px;
+  }
+
+  .ce-head {
+    top: 84px;
+  }
+
+  .ce-section .ce-title {
+    font-size: 2.15rem !important;
+  }
+
+  .ce-viewport {
+    top: 275px;
+    bottom: 5%;
+  }
+
+  .ce-intro {
+    flex-basis: 84vw;
+  }
+
+  .ce-intro-body {
+    padding: 1.4rem 1.2rem;
+  }
+
+  .ce-intro-body h3 {
+    font-size: 1.2rem;
+  }
+
+  .ce-intro-body p {
+    font-size: 0.76rem;
+  }
+
+  .ce-card {
+    flex-basis: 75vw;
+  }
+
+  .ce-card-body h4 {
+    font-size: 1.1rem;
+  }
+}
